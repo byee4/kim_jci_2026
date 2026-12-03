@@ -1,0 +1,131 @@
+#!/usr/bin/env eCLIP_singleend_encode
+
+dataset: LARP6
+
+blacklist_file:
+  class: File
+  path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/eCLIP_blacklistregions.hg38liftover.bed.fixed.bed
+
+bowtie2_db:
+  class: Directory
+  path: /projects/ps-yeolab4/software/ecliprepmap/1.0.0/examples/inputs/bowtie2_index
+
+bowtie2_prefix: MASTER_FILELIST.20201203.wrepbaseandtRNA.fa.fixed.fa.UpdatedSimpleRepeat
+
+chrom_sizes:
+  class: File
+  path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/star_2_7_gencode40_sjdb/chrNameLength.txt
+
+fileListFile1:
+  class: File
+  path: /projects/ps-yeolab4/software/ecliprepmap/1.0.0/examples/inputs/MASTER_FILELIST.20201203.wrepbaseandtRNA.enst2id.fixed.UpdatedSimpleRepeat.wmiRs.tsv
+
+gencodeGTF:
+  class: File
+  path: /projects/ps-yeolab4/software/ecliprepmap/1.0.0/examples/inputs/gencode.v33.chr_patch_hapl_scaff.annotation.gtf
+
+gencodeTableBrowser:
+  class: File
+  path: /projects/ps-yeolab4/software/ecliprepmap/1.0.0/examples/inputs/gencode.v33.chr_patch_hapl_scaff.annotation.gtf.parsed_ucsc_tableformat.tsv
+
+lncrna_full_file:
+  class: File
+  path: /projects/ps-yeolab4/software/eclipregionnormalize/0.0.4/examples/inputs/lncipedia_5_0_hg38.gff.parsed
+
+lncrna_table_file:
+  class: File
+  path: /projects/ps-yeolab4/software/eclipregionnormalize/0.0.4/examples/inputs/lncipedia_5_0_hg38.bed.parsed_ucsc_tableformat
+
+randomer_length: '10'
+
+repMaskBEDFile:
+  class: File
+  path: /projects/ps-yeolab4/software/ecliprepmap/1.0.0/examples/inputs/UniqueGenomicElements.hg38.bed
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/star_2_7_homo_sapiens_repbase_fixed_v2
+
+species: GRCh38_v40
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/star_2_7_gencode40_sjdb
+
+trna_bed_file:
+  class: File
+  path: /projects/ps-yeolab4/software/eclipregionnormalize/0.0.4/examples/inputs/hg38-tRNAs.bed
+
+samples:
+  - 
+    - ip_read:
+      name: CTRL_IP1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220808_steven_lji/LARP6-CTRL-IP1_S24_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/InvRNA1_adapters.fasta
+
+    - input_read:
+      name: CTRL_IN1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220808_steven_lji/LARP6-CTRL-INPUT1_S23_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/InvRiL19_adapters.fasta
+  - 
+    - ip_read:
+      name: CTRL_IP2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220808_steven_lji/LARP6-CTRL-IP2_S26_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/InvRNA1_adapters.fasta
+
+    - input_read:
+      name: CTRL_IN2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220808_steven_lji/LARP6-CTRL-INPUT2_S25_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/InvRiL19_adapters.fasta
+  - 
+    - ip_read:
+      name: TGFb_IP1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220808_steven_lji/LARP6-TGFb-IP1_S28_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/InvRNA1_adapters.fasta
+
+    - input_read:
+      name: TGFb_IN1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220808_steven_lji/LARP6-TGFb-INPUT1_S27_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/InvRiL19_adapters.fasta
+  - 
+    - ip_read:
+      name: TGFb_IP2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220808_steven_lji/LARP6-TGFb-IP2_S6_L001_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/InvRNA1_adapters.fasta
+
+    - input_read:
+      name: TGFb_IN2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220808_steven_lji/LARP6-TGFb-INPUT2_S5_L001_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.1/examples/inputs/InvRiL19_adapters.fasta

@@ -1,0 +1,49 @@
+#!/usr/bin/env eCLIP_full_IDR_pipeline_2inputs_scatter
+
+species: GRCh38_v40
+chrom_sizes: 
+  class: File
+  path: /projects/ps-yeolab3/bay001/annotations/hg38/star_2_7_gencode40_sjdb/chrNameLength.txt
+samples:
+  - 
+    - name: CTRL_rep1
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.CTRL_IP1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.CTRL_IN1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.CTRL_IP1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.bed
+    - name: CTRL_rep2
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.CTRL_IP2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.CTRL_IN2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.CTRL_IP2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.bed
+  - 
+    - name: TGFb_rep1
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.TGFb_IP1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.TGFb_IN1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.TGFb_IP1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.bed
+    - name: TGFb_rep2
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.TGFb_IP2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.TGFb_IN2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/steven_larp6_clips_20220812/temporary_data/larp6_GRCh38/results/LARP6.TGFb_IP2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.bed
